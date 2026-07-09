@@ -219,3 +219,46 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+
+# ============================================
+# Rails temporary/runtime files
+# ============================================
+
+# Ignore all Rails tmp files
+/tmp/*
+/backend/tmp/*
+
+# Keep tmp directories if required
+!/tmp/.keep
+!/backend/tmp/.keep
+
+# Rails logs
+/log/*
+/backend/log/*
+
+!/log/.keep
+!/backend/log/.keep
+
+# Rails storage
+/storage/*
+/backend/storage/*
+
+!/storage/.keep
+!/backend/storage/.keep
+
+# Rails PID files
+*.pid
+*.pid.lock
+
+# Bootsnap cache
+**/tmp/cache/bootsnap/
+
+# Rails credentials master key
+/config/master.key
+/backend/config/master.key
