@@ -1,0 +1,61 @@
+{
+  "common": {
+    "loading": "લોડ થઈ રહ્યું છે…",
+    "save": "સાચવો",
+    "cancel": "રદ કરો",
+    "delete": "કાઢી નાખો",
+    "edit": "સંપાદિત કરો",
+    "search": "શોધો",
+    "comingSoon": "ટૂંક સમયમાં આવે છે"
+  },
+  "auth": {
+    "signIn": "લૉગિન",
+    "signOut": "લૉગ આઉટ",
+    "companyCode": "કંપની કોડ",
+    "username": "વપરાશકર્તા નામ",
+    "password": "પાસવર્ડ",
+    "companyCodePlaceholder": "કંપની કોડ દાખલ કરો",
+    "usernamePlaceholder": "વપરાશકર્તા નામ દાખલ કરો",
+    "passwordPlaceholder": "પાસવર્ડ દાખલ કરો",
+    "signingIn": "લૉગિન થઈ રહ્યું છે…",
+    "invalidCredentials": "અમાન્ય માહિતી. કૃપા કરી ફરી પ્રયાસ કરો.",
+    "companyCodeRequired": "કંપની કોડ જરૂરી છે",
+    "usernameRequired": "વપરાશકર્તા નામ જરૂરી છે",
+    "passwordRequired": "પાસવર્ડ જરૂરી છે"
+  },
+  "nav": {
+    "dashboard": "ડેશબોર્ડ",
+    "artisan": "કારીગર",
+    "department": "વિભાગ",
+    "diamondTypes": "હીરાના પ્રકાર",
+    "priceList": "ભાવ યાદી",
+    "dailyEntry": "રોજની એન્ટ્રી",
+    "withdrawal": "ઉપાડ",
+    "salary": "પગાર",
+    "reports": "રિપોર્ટ",
+    "settings": "સેટિંગ્સ"
+  },
+  "dashboard": {
+    "title": "બાપા સીતારામ ડાયમંડ",
+    "welcome": "સ્વાગત છે, {{name}}",
+    "todayEntry": "આજની એન્ટ્રી",
+    "totalArtisans": "કુલ કારીગર",
+    "pendingSalary": "બાકી પગાર",
+    "monthlyWork": "આ મહીનાનું કામ"
+  },
+  "errors": {
+    "invalid_credentials": "અમાન્ય માહિતી. કૃપા કરી ફરી પ્રયાસ કરો.",
+    "unauthorized": "આ ક્રિયા કરવા માટે તમને અધિકાર નથી.",
+    "token_expired": "તમારો સત્ર સમાપ્ત થઈ ગયો છે. કૃપા કરી ફરી સાઇન ઇન કરો.",
+    "invalid_token": "અમાન્ય સત્ર. કૃપા કરી ફરી સાઇન ઇન કરો.",
+    "validation_failed": "કૃપા કરી ફોર્મ ભૂલો તપાસો.",
+    "record_not_found": "વિનંતી કરેલ રેકોર્ડ મળ્યો નથી.",
+    "parameter_missing": "જરૂરી ક્ષેત્ર ખૂટે છે.",
+    "network_error": "નેટવર્ક ભૂલ. કૃપા કરી તમારું કનેક્શન તપાસો.",
+    "unknown_error": "અણધારી ભૂલ આવી. કૃપા કરી ફરી પ્રયાસ કરો."
+  },
+  "language": {
+    "gu": "ગુજરાતી",
+    "en": "English"
+  }
+}

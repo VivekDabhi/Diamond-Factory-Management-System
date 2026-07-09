@@ -1,0 +1,61 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "comingSoon": "Coming soon"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "companyCode": "Company Code",
+    "username": "Username",
+    "password": "Password",
+    "companyCodePlaceholder": "Enter company code",
+    "usernamePlaceholder": "Enter username",
+    "passwordPlaceholder": "Enter password",
+    "signingIn": "Signing in…",
+    "invalidCredentials": "Invalid credentials. Please try again.",
+    "companyCodeRequired": "Company code is required",
+    "usernameRequired": "Username is required",
+    "passwordRequired": "Password is required"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "artisan": "Artisan",
+    "department": "Department",
+    "diamondTypes": "Diamond Types",
+    "priceList": "Price List",
+    "dailyEntry": "Daily Entry",
+    "withdrawal": "Withdrawal",
+    "salary": "Salary",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Bapa Sitaram Diamond",
+    "welcome": "Welcome, {{name}}",
+    "todayEntry": "Today's Entry",
+    "totalArtisans": "Total Artisans",
+    "pendingSalary": "Pending Salary",
+    "monthlyWork": "This Month's Work"
+  },
+  "errors": {
+    "invalid_credentials": "Invalid credentials. Please try again.",
+    "unauthorized": "You are not authorized to perform this action.",
+    "token_expired": "Your session has expired. Please sign in again.",
+    "invalid_token": "Invalid session. Please sign in again.",
+    "validation_failed": "Please check the form for errors.",
+    "record_not_found": "The requested record was not found.",
+    "parameter_missing": "A required field is missing.",
+    "network_error": "Network error. Please check your connection.",
+    "unknown_error": "An unexpected error occurred. Please try again."
+  },
+  "language": {
+    "gu": "ગુજરાતી",
+    "en": "English"
+  }
+}
