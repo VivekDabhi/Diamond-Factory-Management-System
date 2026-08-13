@@ -74,7 +74,7 @@ export function Header() {
         {/* User name */}
         {user && (
           <span className="hidden text-sm text-[hsl(var(--muted-foreground))] sm:inline">
-            {user.first_name} {user.last_name}
+            {user.name}
           </span>
         )}
 

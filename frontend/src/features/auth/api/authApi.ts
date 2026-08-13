@@ -1,8 +1,8 @@
 import { apiClient } from '@/lib/apiClient'
 import type { ApiSuccessResponse } from '@/types/api.types'
-import type { LoginCredentials, User, Company, AuthTokens } from '../types/auth.types'
+import type { LoginCredentials, RegisterCredentials, User, Company, AuthTokens } from '../types/auth.types'
 
-interface LoginResponseData {
+interface AuthResponseData {
   token: AuthTokens['token']
   user: User
   company: Company
@@ -11,7 +11,12 @@ interface LoginResponseData {
 export const authApi = {
   login: (credentials: LoginCredentials) =>
     apiClient
-      .post<ApiSuccessResponse<LoginResponseData>>('/auth/login', credentials)
+      .post<ApiSuccessResponse<AuthResponseData>>('/auth/login', { auth: credentials })
+      .then((r) => r.data),
+
+  register: (credentials: RegisterCredentials) =>
+    apiClient
+      .post<ApiSuccessResponse<AuthResponseData>>('/auth/register', { registration: credentials })
       .then((r) => r.data),
 
   me: () =>

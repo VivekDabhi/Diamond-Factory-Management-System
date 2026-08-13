@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { authApi } from '../api/authApi'
 import { queryClient } from '@/lib/queryClient'
-import type { User, Company, LoginCredentials } from '../types/auth.types'
+import type { User, Company, LoginCredentials, RegisterCredentials } from '../types/auth.types'
 import { AuthContext } from './auth-context'
 
 const TOKEN_KEY = 'diamond_factory_access_token'
@@ -46,6 +46,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setCompany(data.company)
   }, [])
 
+  const register = useCallback(async (credentials: RegisterCredentials) => {
+    const { data } = await authApi.register(credentials)
+    localStorage.setItem(TOKEN_KEY, data.token)
+    setUser(data.user)
+    setCompany(data.company)
+  }, [])
+
+  const updateCompany = useCallback((patch: Partial<Company>) => {
+    setCompany((prev) => prev ? { ...prev, ...patch } : prev)
+  }, [])
+
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY)
     setUser(null)
@@ -61,7 +72,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isAuthenticated: user !== null,
         isInitializing,
         login,
+        register,
         logout,
+        updateCompany,
       }}
     >
       {children}

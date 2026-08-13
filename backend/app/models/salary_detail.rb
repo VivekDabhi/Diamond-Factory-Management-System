@@ -7,6 +7,8 @@ class SalaryDetail < ApplicationRecord
 
   validates :payment_status,   presence: true,
                                inclusion: { in: %w[pending partial paid] }
+  validates :paid_amount,      numericality: { greater_than_or_equal_to: 0 }
+  validates :remaining_amount, numericality: { greater_than_or_equal_to: 0 }
   validates :employee_id,      uniqueness: { scope: :salary_cycle_id }
   validates :gross_salary,     numericality: { greater_than_or_equal_to: 0 }
   validates :net_salary,       numericality: { greater_than_or_equal_to: 0 }

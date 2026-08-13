@@ -63,3 +63,10 @@
     min-height: 100svh;
   }
 }
+
+@media print {
+  .print\:hidden { display: none !important; }
+  aside, header, nav { display: none !important; }
+  main { padding: 0 !important; overflow: visible !important; }
+  body { background: white !important; }
+}

@@ -7,7 +7,7 @@ class SalaryPayment < ApplicationRecord
                              numericality: { greater_than: 0 }
   validates :payment_date,   presence: true
   validates :payment_method, presence: true,
-                             inclusion: { in: %w[cash bank] }
+                             inclusion: { in: %w[cash bank upi] }
 
   validate :salary_detail_belongs_to_same_company
   validate :created_by_belongs_to_same_company

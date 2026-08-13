@@ -9,6 +9,18 @@ export type ErrorCode =
   | 'validation_failed'
   | 'record_not_found'
   | 'parameter_missing'
+  | 'salary_advance_allocated'
+  | 'employee_not_eligible'
+  | 'invalid_parameter'
+  | 'salary_period_overlap'
+  | 'no_salary_data'
+  | 'salary_cycle_not_editable'
+  | 'salary_cycle_not_finalized'
+  | 'invalid_payment_amount'
+  | 'payment_exceeds_remaining'
+  | 'invalid_salary_adjustment'
+  | 'advance_allocation_error'
+  | 'dharmado_configuration_error'
   | 'network_error'
   | 'unknown_error'
 
@@ -45,6 +57,18 @@ const KNOWN_CODES = new Set<ErrorCode>([
   'validation_failed',
   'record_not_found',
   'parameter_missing',
+  'salary_advance_allocated',
+  'employee_not_eligible',
+  'invalid_parameter',
+  'salary_period_overlap',
+  'no_salary_data',
+  'salary_cycle_not_editable',
+  'salary_cycle_not_finalized',
+  'invalid_payment_amount',
+  'payment_exceeds_remaining',
+  'invalid_salary_adjustment',
+  'advance_allocation_error',
+  'dharmado_configuration_error',
   'network_error',
   'unknown_error',
 ])

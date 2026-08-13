@@ -10,27 +10,49 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_09_101905) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_31_090543) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "companies", force: :cascade do |t|
     t.boolean "active", default: true, null: false
+    t.text "address"
+    t.string "city"
     t.string "code", null: false
+    t.string "country"
     t.datetime "created_at", null: false
+    t.string "email"
+    t.string "gst_number"
+    t.string "mobile"
     t.string "name", null: false
     t.string "name_gu", null: false
+    t.string "owner_name"
+    t.string "pincode"
+    t.string "state"
     t.datetime "updated_at", null: false
     t.index ["active"], name: "index_companies_on_active"
     t.index ["code"], name: "index_companies_on_code", unique: true
   end
 
   create_table "company_settings", force: :cascade do |t|
+    t.boolean "allow_partial_payments", default: true, null: false
+    t.string "authorized_signature_name"
     t.bigint "company_id", null: false
     t.datetime "created_at", null: false
+    t.string "currency", default: "INR", null: false
+    t.string "date_format", default: "DD/MM/YYYY", null: false
     t.string "default_language", default: "gu", null: false
+    t.string "default_payment_method", default: "cash", null: false
     t.boolean "dharmado_enabled", default: true, null: false
     t.integer "dharmado_rounding_base", default: 100, null: false
+    t.integer "financial_year_end", default: 3, null: false
+    t.integer "financial_year_start", default: 4, null: false
+    t.integer "items_per_page", default: 25, null: false
+    t.text "print_footer"
+    t.boolean "show_address", default: true, null: false
+    t.boolean "show_gst", default: true, null: false
+    t.string "signature_title"
+    t.string "timezone", default: "Asia/Kolkata", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_company_settings_on_company_id", unique: true
     t.check_constraint "default_language::text = ANY (ARRAY['gu'::character varying, 'en'::character varying]::text[])", name: "company_settings_language_check"
@@ -192,7 +214,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_101905) do
     t.bigint "employee_id", null: false
     t.decimal "gross_salary", precision: 14, scale: 2, default: "0.0", null: false
     t.decimal "net_salary", precision: 14, scale: 2, default: "0.0", null: false
+    t.decimal "paid_amount", precision: 14, scale: 2, default: "0.0", null: false
     t.string "payment_status", default: "pending", null: false
+    t.decimal "remaining_amount", precision: 14, scale: 2, default: "0.0", null: false
     t.bigint "salary_cycle_id", null: false
     t.integer "total_pieces", default: 0, null: false
     t.datetime "updated_at", null: false
@@ -206,7 +230,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_101905) do
     t.check_constraint "dharmado_amount >= 0::numeric", name: "salary_details_non_negative_dharmado"
     t.check_constraint "gross_salary >= 0::numeric", name: "salary_details_non_negative_gross"
     t.check_constraint "net_salary >= 0::numeric", name: "salary_details_non_negative_net_salary"
+    t.check_constraint "paid_amount >= 0::numeric", name: "salary_details_non_negative_paid_amount"
     t.check_constraint "payment_status::text = ANY (ARRAY['pending'::character varying, 'partial'::character varying, 'paid'::character varying]::text[])", name: "salary_details_payment_status_check"
+    t.check_constraint "remaining_amount >= 0::numeric", name: "salary_details_non_negative_remaining_amount"
     t.check_constraint "total_pieces >= 0", name: "salary_details_non_negative_pieces"
   end
 
@@ -226,7 +252,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_101905) do
     t.index ["salary_detail_id", "payment_date"], name: "index_salary_payments_on_salary_detail_id_and_payment_date"
     t.index ["salary_detail_id"], name: "index_salary_payments_on_salary_detail_id"
     t.check_constraint "amount > 0::numeric", name: "salary_payments_positive_amount"
-    t.check_constraint "payment_method::text = ANY (ARRAY['cash'::character varying, 'bank'::character varying]::text[])", name: "salary_payments_method_check"
+    t.check_constraint "payment_method::text = ANY (ARRAY['cash'::character varying, 'bank'::character varying, 'upi'::character varying]::text[])", name: "salary_payments_method_check"
   end
 
   create_table "users", force: :cascade do |t|

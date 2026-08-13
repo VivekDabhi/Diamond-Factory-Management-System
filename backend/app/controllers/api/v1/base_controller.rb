@@ -5,6 +5,7 @@ module Api
       include ExceptionHandler
       include Authenticatable
       include Paginatable
+      include TenantScoped
     end
   end
 end
