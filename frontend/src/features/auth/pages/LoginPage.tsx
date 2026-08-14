@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/useAuth'
 import { useAppError } from '@/hooks/useAppError'
@@ -131,13 +131,6 @@ export default function LoginPage() {
             <Button type="submit" disabled={isSubmitting} className="w-full">
               {isSubmitting ? t('auth.signingIn') : t('auth.signIn')}
             </Button>
-
-            <p className="text-center text-sm text-[hsl(var(--muted-foreground))]">
-              {t('register.noAccount')}{' '}
-              <Link to="/register" className="font-medium text-[hsl(var(--primary))] hover:underline">
-                {t('register.createCompany')}
-              </Link>
-            </p>
           </form>
         </CardContent>
       </Card>

@@ -8,10 +8,22 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   namespace :api do
+    namespace :super do
+      post "auth/login", to: "auth#login"
+      get  "auth/me",    to: "auth#me"
+
+      resources :companies, only: %i[index show create update] do
+        member do
+          post :activate
+          post :deactivate
+          post :reset_admin_password
+        end
+      end
+    end
+
     namespace :v1 do
-      post "auth/login",    to: "auth#login"
-      post "auth/register",  to: "auth#register"
-      get  "auth/me",        to: "auth#me"
+      post "auth/login", to: "auth#login"
+      get  "auth/me",     to: "auth#me"
       get  "health",     to: "health#show"
 
       resources :departments,  only: %i[index show create update] do

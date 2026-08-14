@@ -21,7 +21,6 @@ module SalaryCycles
       @from_date  = from_date
       @to_date    = to_date
       @setting    = company.company_setting
-      @dharmado   = DharmadoCalculator.new(@setting)
     end
 
     # Returns array of EmployeeResult (read-only, no DB writes)
@@ -53,7 +52,6 @@ module SalaryCycles
         end
 
         salary_before_dharmado = gross_salary - advance_amount
-        dharmado_amount, net_salary = @dharmado.calculate(salary_before_dharmado)
 
         EmployeeResult.new(
           employee:               employee,
@@ -64,8 +62,8 @@ module SalaryCycles
           bonus_amount:           BigDecimal("0"),
           deduction_amount:       BigDecimal("0"),
           salary_before_dharmado: salary_before_dharmado,
-          dharmado_amount:        dharmado_amount,
-          net_salary:             net_salary,
+          dharmado_amount:        BigDecimal("0"),
+          net_salary:             salary_before_dharmado,
           warnings:               warnings
         )
       end

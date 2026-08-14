@@ -29,7 +29,6 @@ import SalaryPaymentsIndexPage from '@/features/salary-payments/pages/SalaryPaym
 import SalaryPaymentHistoryPage from '@/features/salary-payments/pages/SalaryPaymentHistoryPage'
 import SalarySlipPage from '@/features/salary-payments/pages/SalarySlipPage'
 import PrintSalarySlipPage from '@/features/salary-payments/pages/PrintSalarySlipPage'
-import RegisterCompanyPage from '@/features/auth/pages/RegisterCompanyPage'
 import CompanyProfilePage from '@/features/company-settings/pages/CompanyProfilePage'
 import BusinessSettingsPage from '@/features/company-settings/pages/BusinessSettingsPage'
 import PayrollSettingsPage from '@/features/company-settings/pages/PayrollSettingsPage'
@@ -48,7 +47,6 @@ export function AppRouter() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterCompanyPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>

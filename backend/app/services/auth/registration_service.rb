@@ -49,9 +49,10 @@ module Auth
       User.create!(
         company:               company,
         name:                  @params[:full_name],
-        username:              @params[:email].downcase.strip,
+        username:              @params[:username] || @params[:email].downcase.strip,
         password:              @params[:password],
         password_confirmation: @params[:password_confirmation],
+        role:                  "company_admin",
         preferred_language:    "gu",
         active:                true
       )

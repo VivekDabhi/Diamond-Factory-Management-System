@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_31_090543) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_13_102628) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -55,7 +55,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_31_090543) do
     t.string "timezone", default: "Asia/Kolkata", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_company_settings_on_company_id", unique: true
-    t.check_constraint "default_language::text = ANY (ARRAY['gu'::character varying, 'en'::character varying]::text[])", name: "company_settings_language_check"
+    t.check_constraint "default_language::text = ANY (ARRAY['gu'::character varying::text, 'en'::character varying::text])", name: "company_settings_language_check"
     t.check_constraint "dharmado_rounding_base > 0", name: "company_settings_positive_rounding_base"
   end
 
@@ -190,7 +190,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_31_090543) do
     t.index ["created_by_id"], name: "index_salary_cycles_on_created_by_id"
     t.index ["department_id"], name: "index_salary_cycles_on_department_id"
     t.check_constraint "from_date <= to_date", name: "salary_cycles_valid_date_range"
-    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'finalized'::character varying, 'paid'::character varying, 'cancelled'::character varying]::text[])", name: "salary_cycles_status_check"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying::text, 'finalized'::character varying::text, 'paid'::character varying::text, 'cancelled'::character varying::text])", name: "salary_cycles_status_check"
   end
 
   create_table "salary_detail_advances", force: :cascade do |t|
@@ -231,7 +231,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_31_090543) do
     t.check_constraint "gross_salary >= 0::numeric", name: "salary_details_non_negative_gross"
     t.check_constraint "net_salary >= 0::numeric", name: "salary_details_non_negative_net_salary"
     t.check_constraint "paid_amount >= 0::numeric", name: "salary_details_non_negative_paid_amount"
-    t.check_constraint "payment_status::text = ANY (ARRAY['pending'::character varying, 'partial'::character varying, 'paid'::character varying]::text[])", name: "salary_details_payment_status_check"
+    t.check_constraint "payment_status::text = ANY (ARRAY['pending'::character varying::text, 'partial'::character varying::text, 'paid'::character varying::text])", name: "salary_details_payment_status_check"
     t.check_constraint "remaining_amount >= 0::numeric", name: "salary_details_non_negative_remaining_amount"
     t.check_constraint "total_pieces >= 0", name: "salary_details_non_negative_pieces"
   end
@@ -262,12 +262,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_31_090543) do
     t.string "name", null: false
     t.string "password_digest", null: false
     t.string "preferred_language", default: "gu", null: false
+    t.string "role", default: "company_admin", null: false
     t.datetime "updated_at", null: false
     t.string "username", null: false
     t.index ["company_id", "active"], name: "index_users_on_company_id_and_active"
     t.index ["company_id", "username"], name: "index_users_on_company_id_and_username", unique: true
     t.index ["company_id"], name: "index_users_on_company_id"
-    t.check_constraint "preferred_language::text = ANY (ARRAY['gu'::character varying, 'en'::character varying]::text[])", name: "users_preferred_language_check"
+    t.index ["role"], name: "index_users_on_role"
+    t.check_constraint "preferred_language::text = ANY (ARRAY['gu'::character varying::text, 'en'::character varying::text])", name: "users_preferred_language_check"
+    t.check_constraint "role::text = ANY (ARRAY['super_admin'::character varying, 'company_admin'::character varying, 'operator'::character varying]::text[])", name: "users_role_check"
   end
 
   add_foreign_key "company_settings", "companies"

@@ -1,7 +1,7 @@
 module Api
   module V1
     class AuthController < BaseController
-      skip_before_action :authenticate_request!, only: %i[login register]
+      skip_before_action :authenticate_request!, only: %i[login]
 
       def login
         company = Company.find_by(
@@ -39,29 +39,6 @@ module Api
         )
       end
 
-      def register
-        result = Auth::RegistrationService.new(register_params).call
-
-        if result.success?
-          render_success(
-            message: "Registration successful",
-            data: {
-              token:   result.token,
-              user:    user_payload(result.user),
-              company: company_payload(result.company)
-            },
-            status: :created
-          )
-        else
-          render_error(
-            code:    "validation_failed",
-            message: "Registration failed",
-            details: result.errors,
-            status:  :unprocessable_entity
-          )
-        end
-      end
-
       def me
         render_success(
           data: {
@@ -77,19 +54,12 @@ module Api
         params.require(:auth).permit(:company_code, :username, :password)
       end
 
-      def register_params
-        params.require(:registration).permit(
-          :company_name, :owner_name, :email, :mobile,
-          :address, :city, :state, :gst_number,
-          :full_name, :password, :password_confirmation
-        )
-      end
-
       def user_payload(user)
         {
           id:                 user.id,
           name:               user.name,
           username:           user.username,
+          role:               user.role,
           preferred_language: user.preferred_language
         }
       end

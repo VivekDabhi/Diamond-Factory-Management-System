@@ -17,23 +17,30 @@ module Api
         end
 
         p = detail_update_params
-        setting = current_company.company_setting
-        dharmado_calc = SalaryCycles::DharmadoCalculator.new(setting)
 
         bonus_amount     = p[:bonus_amount]     ? BigDecimal(p[:bonus_amount].to_s)     : @detail.bonus_amount.to_d
         deduction_amount = p[:deduction_amount] ? BigDecimal(p[:deduction_amount].to_s) : @detail.deduction_amount.to_d
+        dharmado_amount  = p[:dharmado_amount]  ? BigDecimal(p[:dharmado_amount].to_s)  : @detail.dharmado_amount.to_d
 
         salary_before = @detail.gross_salary.to_d + bonus_amount - deduction_amount - @detail.advance_amount.to_d
 
         if salary_before < 0
           return render_error(
             code:    "invalid_salary_adjustment",
-            message: "Adjustment would result in a negative salary before Dharmado.",
+            message: "Adjustment would result in a negative salary.",
             status:  :unprocessable_entity
           )
         end
 
-        dharmado_amount, net_salary = dharmado_calc.calculate(salary_before)
+        net_salary = [salary_before - dharmado_amount, BigDecimal("0")].max
+
+        if dharmado_amount > salary_before
+          return render_error(
+            code:    "invalid_salary_adjustment",
+            message: "Dharmado amount cannot exceed the salary.",
+            status:  :unprocessable_entity
+          )
+        end
 
         ActiveRecord::Base.transaction do
           @detail.update!(
@@ -63,7 +70,7 @@ module Api
       end
 
       def detail_update_params
-        params.require(:salary_detail).permit(:bonus_amount, :deduction_amount)
+        params.require(:salary_detail).permit(:bonus_amount, :deduction_amount, :dharmado_amount)
       end
 
       def detail_json(det)

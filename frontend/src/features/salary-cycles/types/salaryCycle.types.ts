@@ -142,4 +142,5 @@ export interface CreateSalaryCycleRequest {
 export interface UpdateSalaryDetailRequest {
   bonus_amount?: string
   deduction_amount?: string
+  dharmado_amount?: string
 }

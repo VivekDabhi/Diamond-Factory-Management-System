@@ -1,0 +1,42 @@
+# Dependencies
+/vendor/bundle
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+config/master.key
+config/credentials/*.key
+
+# Runtime / temp
+/tmp/*
+!/tmp/.keep
+/log/*
+!/log/.keep
+/storage/*
+!/storage/.keep
+*.pid
+*.pid.lock
+
+# Build artifacts
+/public/assets
+/public/packs
+/public/packs-test
+
+# Bootsnap cache
+tmp/cache/bootsnap/
+
+# Test coverage
+/coverage/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Unused / scratch
+unused/

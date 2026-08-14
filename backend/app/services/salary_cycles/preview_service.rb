@@ -49,7 +49,7 @@ module SalaryCycles
         proposed_advance_amount: ds(employees_data.sum { |e| d(e[:proposed_advance_amount]) }),
         bonus_amount:          ds(BigDecimal("0")),
         deduction_amount:      ds(BigDecimal("0")),
-        dharmado_amount:       ds(employees_data.sum { |e| d(e[:dharmado_amount]) }),
+        dharmado_amount:       ds(BigDecimal("0")),
         net_salary:            ds(employees_data.sum { |e| d(e[:net_salary]) })
       }
 

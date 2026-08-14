@@ -4,7 +4,11 @@ FactoryBot.define do
     sequence(:name)    { |n| "હીરા ઉદ્યોગ #{n}" }
     sequence(:name_gu) { |n| "Hira Udyog #{n}" }
     sequence(:code)    { |n| "CO#{n.to_s.rjust(3, '0')}" }
-    active { true }
+    owner_name { "માલિક" }
+    mobile     { "9999999999" }
+    city       { "સુરત" }
+    state      { "ગુજરાત" }
+    active     { true }
   end
 
   # ── User ───────────────────────────────────────────────────────────────────
@@ -13,6 +17,7 @@ FactoryBot.define do
     sequence(:name)     { |n| "વપરાશકર્તા #{n}" }
     sequence(:username) { |n| "user#{n}" }
     password            { "password123" }
+    role                { "company_admin" }
     preferred_language  { "gu" }
     active              { true }
   end
